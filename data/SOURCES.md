@@ -1,0 +1,1 @@
+-https://eapcet.tgche.ac.in/TGEAPCET/Doc2026/Detailed%20Notification-2026.pdf: <dowloaded from this link>
