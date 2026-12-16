@@ -16,6 +16,26 @@ def load_chunks(pdf_path, size=500, overlap=100):
             all_chunks.append({"source": pdf_path, "page": page_number, "text": piece})
     return all_chunks
 
+def score(question, text):
+    words = question.lower().split()    # split() cuts text into a list of words
+    text = text.lower()
+    count = 0
+    for w in words:
+        if w in text:
+            count += 1
+    return count
+
+def best_chunk(chunks, question):
+    best = None
+    best_score = 0
+    for chunk in chunks:
+        s = score(question, chunk["text"])
+        if s > best_score:
+            best_score = s
+            best = chunk
+    return best
+
 chunks = load_chunks("data/raw/eapcet_2026_counselling_notification.pdf")
-print("Total chunks:", len(chunks))
-print(chunks[12]["page"], chunks[12]["text"][:80])
+result = best_chunk(chunks, "what is the fee for ST SC candidates")
+print("Page:", result["page"])
+print(result["text"])
