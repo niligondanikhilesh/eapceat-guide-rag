@@ -57,10 +57,10 @@ def top_chunks(chunks, question, n=3):
     ordered = sorted(scored, key=get_score, reverse=True)
     return ordered[:n]
 
-chunks = load_chunks("data/raw/eapcet_2026_counselling_notification.pdf")
-results = top_chunks(chunks, "what is the fee for ST SC candidates")
-for r in results:
-    print("Page:", r["page"], "Score:", r["score"])
-    print(r["text"])
-    print("-----")
-
+if __name__ == "__main__":
+    chunks = load_chunks("data/raw/eapcet_2026_counselling_notification.pdf")
+    results = top_chunks(chunks, "eligibility for engineering")
+    for r in results:
+        print("Page:", r["page"], "Score:", r["score"])
+        print(r["text"][:150])
+        print("-----")
