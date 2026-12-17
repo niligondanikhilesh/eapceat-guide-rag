@@ -16,12 +16,23 @@ def load_chunks(pdf_path, size=500, overlap=100):
             all_chunks.append({"source": pdf_path, "page": page_number, "text": piece})
     return all_chunks
 
+def words_of(text):
+    cleaned = ""
+    for ch in text.lower():
+        if ch.isalnum():        # True for letters and digits
+            cleaned = cleaned + ch
+        else:
+            cleaned = cleaned + " "
+    return cleaned.split()
+
+stop_words = ["the", "for", "is", "a", "of", "to", "and", "what", "who", "can", "in", "on"]
+
 def score(question, text):
-    words = question.lower().split()    # split() cuts text into a list of words
-    text = text.lower()
+    question_words = words_of(question)
+    text_words = words_of(text)
     count = 0
-    for w in words:
-        if w in text:
+    for w in question_words:
+        if w not in stop_words and w in text_words:
             count += 1
     return count
 
@@ -35,7 +46,21 @@ def best_chunk(chunks, question):
             best = chunk
     return best
 
+def get_score(item):
+    return item["score"]
+
+def top_chunks(chunks, question, n=3):
+    scored = []
+    for chunk in chunks:
+        s = score(question, chunk["text"])
+        scored.append({"score": s, "page": chunk["page"], "text": chunk["text"]})
+    ordered = sorted(scored, key=get_score, reverse=True)
+    return ordered[:n]
+
 chunks = load_chunks("data/raw/eapcet_2026_counselling_notification.pdf")
-result = best_chunk(chunks, "what is the fee for ST SC candidates")
-print("Page:", result["page"])
-print(result["text"])
+results = top_chunks(chunks, "what is the fee for ST SC candidates")
+for r in results:
+    print("Page:", r["page"], "Score:", r["score"])
+    print(r["text"])
+    print("-----")
+
