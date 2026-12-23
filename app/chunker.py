@@ -1,13 +1,23 @@
 from pypdf import PdfReader
 
 def chunk_text(text, size, overlap):
-  chunks = []
-  step = size - overlap
-  for start in range(0, len(text), step):
-    chunks.append(text[start:start + size])
-  return chunks
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = start + size
+        if end < len(text):
+            cut = text.rfind("\n", start, end)       # last line break in this window
+            if cut == -1 or cut <= start + overlap:
+                cut = text.rfind(" ", start, end)    # otherwise the last space
+            if cut > start + overlap:
+                end = cut
+        chunks.append(text[start:end])
+        if end >= len(text):
+            break
+        start = end - overlap
+    return chunks
 
-def load_chunks(pdf_path, size=500, overlap=100):
+def load_chunks(pdf_path, size=800, overlap=150):
     reader = PdfReader(pdf_path)
     all_chunks = []
     for page_number, page in enumerate(reader.pages, start=1):
