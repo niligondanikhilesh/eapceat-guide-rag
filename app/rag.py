@@ -4,7 +4,7 @@ from generate import generate_answer
 
 PDF_PATH = "data/raw/eapcet_2026_counselling_notification.pdf"
 
-def ask(question, chunks, vectors, n=5):
+def ask(question, chunks, vectors, n=3):
     top = search(chunks, vectors, question, n=n)
     answer = generate_answer(question, top)
     return {"answer": answer, "sources": top}
