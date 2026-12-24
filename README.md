@@ -1,2 +1,55 @@
-# emceat-guide
-this helps students to know what files they need inorder to apply for btech collages.
+# TG EAPCET Guide (RAG)
+
+A question-answering assistant for the TG EAPCET 2026 exam notification. Ask a question in plain English and get a short answer with the page numbers it came from. It runs fully on a laptop with a free local model, with no paid API.
+
+> Unofficial student project. Always confirm dates, fees and eligibility on the official TG EAPCET website.
+
+## How it works
+
+PDF text (pypdf) -> overlapping chunks that keep source and page number -> embeddings (fastembed, BAAI/bge-small-en-v1.5) -> top 3 similar chunks for the question -> local model (llama3.2:3b via Ollama) answers only from those chunks -> answer plus sources, served by FastAPI.
+
+- **Chunking** cuts at line breaks and spaces, with overlap, so numbers and sentences are not split.
+- **Grounded prompt:** the model must use only the retrieved text, cite pages, and say "I could not find this in the document" when the answer is missing.
+- **Cleaned fee table:** the fee table in the PDF turned into jumbled text, so `data/clean/fees_2026.txt` holds a hand-typed version of it. This is listed in `data/SOURCES.md`.
+
+## Run it locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+ollama pull llama3.2:3b      # if Ollama is not running: ollama serve
+
+uvicorn main:app --app-dir app --port 8000
+```
+
+Open http://127.0.0.1:8000/docs and try `/ask`. Example:
+`/ask?question=what is the last date to apply without late fee`
+
+## Evaluation
+
+`python app/eval.py` runs an 11-question test set written from the official notification (dates, fees, ranking, minimum marks, an age limit, and a question the document cannot answer). Current result: <fill in your real score, e.g. 11/11>.
+
+This is a small set that I wrote myself, so it does not prove the assistant is always right.
+
+## Performance
+
+About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WSL, with a slower first request while the model loads.
+
+## Known limits
+
+- Only the 2026 exam notification is indexed. The counselling notification is not included.
+- The 3B model sometimes mixes rules that apply to specific courses into a general answer (seen on "who can apply"). Answers should be checked against the cited pages, which the API returns.
+- Tests check for short expected phrases, so wording changes can cause false failures.
+
+## Status
+
+- [x] PDF reading, chunking with page metadata
+- [x] Keyword search, then embedding search (compared on real questions)
+- [x] Grounded answers with citations (local model)
+- [x] Evaluation script
+- [x] FastAPI service
+- [ ] Unit tests and GitHub Actions
+- [ ] Docker
+- [ ] Deployment and monitoring

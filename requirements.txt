@@ -1,0 +1,6 @@
+pypdf
+fastembed
+numpy
+ollama
+fastapi
+uvicorn
