@@ -27,6 +27,16 @@ uvicorn main:app --app-dir app --port 8000
 Open http://127.0.0.1:8000/docs and try `/ask`. Example:
 `/ask?question=what is the last date to apply without late fee`
 
+## Run with Docker
+
+```bash
+docker build -t eapcet-guide .
+ollama serve                              # in another terminal
+docker run --network host eapcet-guide
+```
+
+The container uses the Ollama server running on the host machine, so Ollama must be started first. The image is about 366 MB. The embedding model downloads on the first start, which takes a few minutes. Tested on Ubuntu under WSL.
+
 ## Evaluation
 
 `python app/eval.py` runs an 11-question test set written from the official notification (dates, fees, ranking, minimum marks, an age limit, and a question the document cannot answer). Current result: 11/11 tests pass.
@@ -53,5 +63,5 @@ About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WS
 - [x] Evaluation script
 - [x] FastAPI service
 - [x] Unit tests and GitHub Actions
-- [ ] Docker
+- [x] Docker
 - [ ] Deployment and monitoring
