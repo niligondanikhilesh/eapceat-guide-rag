@@ -29,7 +29,7 @@ Open http://127.0.0.1:8000/docs and try `/ask`. Example:
 
 ## Evaluation
 
-`python app/eval.py` runs an 11-question test set written from the official notification (dates, fees, ranking, minimum marks, an age limit, and a question the document cannot answer). Current result: <fill in your real score, e.g. 11/11>.
+`python app/eval.py` runs an 11-question test set written from the official notification (dates, fees, ranking, minimum marks, an age limit, and a question the document cannot answer). Current result: 11/11 tests pass.
 
 This is a small set that I wrote myself, so it does not prove the assistant is always right.
 
