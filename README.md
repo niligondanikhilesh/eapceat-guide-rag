@@ -33,6 +33,8 @@ Open http://127.0.0.1:8000/docs and try `/ask`. Example:
 
 This is a small set that I wrote myself, so it does not prove the assistant is always right.
 
+GitHub Actions runs the unit tests on every push. The 11-question evaluation needs the local model, so it runs on my machine.
+
 ## Performance
 
 About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WSL, with a slower first request while the model loads.
