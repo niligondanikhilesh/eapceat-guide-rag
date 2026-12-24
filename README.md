@@ -50,6 +50,6 @@ About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WS
 - [x] Grounded answers with citations (local model)
 - [x] Evaluation script
 - [x] FastAPI service
-- [ ] Unit tests and GitHub Actions
+- [x] Unit tests and GitHub Actions
 - [ ] Docker
 - [ ] Deployment and monitoring
