@@ -55,6 +55,24 @@ About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WS
 - The 3B model sometimes mixes rules that apply to specific courses into a general answer (seen on "who can apply"). Answers should be checked against the cited pages, which the API returns.
 - Tests check for short expected phrases, so wording changes can cause false failures.
 
+## Monitoring 
+
+The API exposes Prometheus metrics at `/metrics`: questions asked, errors, and answer time. Prometheus and Grafana run with Docker Compose:
+
+```bash
+docker compose up
+```
+
+Prometheus: http://localhost:9090. Grafana: http://localhost:3000. This runs locally only.
+
+![Grafana dashboard](docs/dashboard.png)
+
+<img width="1906" height="907" alt="Screenshot 2026-12-30 110419" src="https://github.com/user-attachments/assets/b2cbfa36-e564-4659-8248-3da96610f71e" />
+<img width="800" height="518" alt="Screenshot 2026-12-30 110502" src="https://github.com/user-attachments/assets/0922b01c-0b86-487a-bc09-b25de2fcfdb2" />
+<img width="756" height="707" alt="Screenshot 2026-12-30 110446" src="https://github.com/user-attachments/assets/c414d283-87a2-4eb9-b138-025291381a02" />
+
+In a local test of about 20 questions: 0 errors, slowest 95% of answers under about <your measured number> seconds.
+
 ## Status
 
 - [x] PDF reading, chunking with page metadata
@@ -64,4 +82,5 @@ About 10 to 15 seconds per answer on a laptop with 3.7 GB of RAM available to WS
 - [x] FastAPI service
 - [x] Unit tests and GitHub Actions
 - [x] Docker
-- [ ] Deployment and monitoring
+- [x] Monitoring (Local: Prometheus , Grafana)
+- [ ] Public Deployment
